@@ -1,6 +1,6 @@
 // Keeps the whole app on the phone, so it opens without internet.
 // demo/build.sh fills in the version and the file list.
-const CACHE = "demo-7afdd7af12a2";
+const CACHE = "demo-409c0e5825b6";
 const FILES = ["./", "app.css", "app.js", "chart.js", "data/20261202.json", "data/20261205.json", "data/20261206.json", "data/20261207.json", "data/20261208.json", "data/20261209.json", "data/20261212.json", "data/20261213.json", "data/20261214.json", "data/20261215.json", "data/20261216.json", "data/20261219.json", "data/20261220.json", "data/20261221.json", "data/20261226.json", "data/days.json", "fonts/vazirmatn-400.woff2", "fonts/vazirmatn-600.woff2", "fonts/vazirmatn-800.woff2", "icons/badge.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "index.html", "manifest.webmanifest", "vendor/lightweight-charts.js"];
 
 self.addEventListener("install", (event) => {
