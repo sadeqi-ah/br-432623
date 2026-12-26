@@ -306,7 +306,7 @@
       return li;
     }));
     // Wide screens always show a chart, so start with one worth watching.
-    selected = (data.stocks.find((s) => s.signals.some((x) => x.step > 6)) ?? data.stocks[0]).code;
+    selected = (data.stocks.find((s) => s.signals.length) ?? data.stocks[0]).code;
     setPlaying(false);
     openFromAddress();
   }
@@ -370,7 +370,7 @@
   setPlaying(false);
   drawInvite();
   fetch("data/days.json").then((r) => r.json()).then((days) => {
-    $("day").replaceChildren(...days.map((d) => new Option(dayName(d.date), d.date)));
+    $("day").replaceChildren(...days.map((d) => new Option(`${dayName(d.date)}، ${d.signals ? `${fa(d.signals)} سیگنال` : "بدون سیگنال"}`, d.date)));
     return openDay(days[0].date);
   }).catch((e) => {
     console.error(e);
