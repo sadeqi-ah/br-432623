@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12294a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اسکنر آپشن">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>اسکنر آپشن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/vazirmatn-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script src="vendor/lightweight-charts.js" defer></script>
+<script src="chart.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <strong>اسکنر آپشن</strong>
+    <label>بازپخش <select id="day"></select></label>
+  </div>
+  <div class="now">
+    <time id="clock" dir="ltr"></time>
+    <div>
+      <h1 id="headline">در حال باز کردن…</h1>
+      <p id="sub"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="market" aria-label="سهم‌ها">
+    <div id="invite" class="invite" hidden>
+      <p id="invite-text"></p>
+      <div>
+        <button id="allow" type="button" hidden>روشن کردن اعلان</button>
+        <button id="install" type="button" hidden>نصب روی گوشی</button>
+        <button id="dismiss" type="button" class="quiet">باشه، بعداً</button>
+      </div>
+    </div>
+    <ul id="rows" class="rows"></ul>
+    <p class="fine">این‌ها داده واقعی یک روز گذشته‌ان، نه سیگنال زنده و نه توصیه خرید. قیمت‌ها به ریاله.</p>
+  </section>
+
+  <section class="stock" aria-labelledby="name">
+    <a class="back" href="#">همه سهم‌ها</a>
+    <div class="title">
+      <h2 id="name"></h2>
+      <p><strong id="price"></strong> <span id="gap"></span></p>
+    </div>
+    <div id="chart" dir="ltr"></div>
+    <ul class="legend">
+      <li><i class="level"></i>سقف روز قبل</li>
+      <li><i class="up"></i>ابر سبز</li>
+      <li><i class="down"></i>ابر قرمز</li>
+    </ul>
+    <h3 id="label"></h3>
+    <ol id="ladder" class="ladder"></ol>
+    <p class="fine">چارت ۵ دقیقه‌ای با <a href="https://www.tradingview.com/" rel="noopener" target="_blank">TradingView</a> Lightweight Charts کشیده شده.</p>
+  </section>
+</main>
+
+<div class="player">
+  <input id="step" type="range" min="1" max="42" value="1" dir="ltr" aria-label="ساعت بازپخش">
+  <div class="controls">
+    <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon"/></svg><span id="play-text">پخش</span></button>
+    <button id="skip" type="button" class="quiet">سیگنال بعدی</button>
+    <button id="speed" type="button" class="quiet" aria-label="سرعت پخش"></button>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" role="status"></div>
+</body>
+</html>
